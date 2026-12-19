@@ -1,6 +1,8 @@
+import shared from "../shared.module.css";
+
 export default function NotFound() {
-  return <section className="notice">
+  return <section className={shared.notice}>
     <h1>Страница не найдена</h1>
-    <a className="button" href="/">К афише</a>
+    <a className={shared.button} href="/">К афише</a>
   </section>;
 }

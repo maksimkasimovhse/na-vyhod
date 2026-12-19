@@ -1,0 +1,20 @@
+.header { display: flex; align-items: center; justify-content: space-between; min-height: 76px; gap: 25px; }
+.brand { font-size: 19px; font-weight: 900; letter-spacing: -.075em; white-space: nowrap; }
+.brand span { color: var(--accent); margin-left: 5px; font-size: 22px; }
+.editorLink, .secondaryButton { border: 1px solid var(--border); padding: 10px 15px; border-radius: 8px; background: transparent; color: var(--text); font-size: 14px; }
+.editorLink:hover, .secondaryButton:hover { border-color: var(--muted); }
+.editorLink span { color: var(--accent); margin-left: 4px; }
+.filters { display: flex; flex-wrap: wrap; gap: 7px; }
+.filters a, .filters button { display: inline-flex; align-items: center; min-height: 36px; padding: 7px 14px; color: var(--muted); font-size: 14px; border: 1px solid var(--border); border-radius: 100px; background: transparent; }
+.filters [aria-current="true"], .filters [aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--ink); font-weight: 700; }
+.filters a:hover, .filters button:hover { border-color: var(--accent); }
+.notice { padding: 23px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel); }
+.notice p { color: var(--muted); line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+.notice .button { margin-top: 12px; }
+.notice h1 { margin-bottom: 10px; }
+.button { display: inline-flex; align-items: center; padding: 10px 14px; color: var(--ink); font-weight: 700; font-size: 14px; border: 1px solid transparent; border-radius: 8px; background: var(--accent); }
+.button:hover:enabled, a.button:hover { background: #ff84a9; }
+
+@media (max-width: 435px) {
+  .filters a, .filters button { padding-inline: 11px; }
+}

@@ -1,0 +1,48 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../server/generated/prisma"
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Venue {
+  id          Int     @id @default(autoincrement())
+  name        String  @db.VarChar(120)
+  address     String  @db.VarChar(240)
+  description String
+  events      Event[]
+
+  @@map("venues")
+}
+
+model Organizer {
+  id          Int     @id @default(autoincrement())
+  name        String  @db.VarChar(120)
+  description String
+  events      Event[]
+
+  @@map("organizers")
+}
+
+model Event {
+  id          Int       @id @default(autoincrement())
+  title       String    @db.VarChar(120)
+  description String
+  category    String
+  startsAt    DateTime  @map("starts_at") @db.Timestamptz(6)
+  venueId     Int       @map("venue_id")
+  organizerId Int       @map("organizer_id")
+  venue       Venue     @relation(fields: [venueId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  organizer   Organizer @relation(fields: [organizerId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@map("events")
+}
+
+model DemoSeed {
+  id Int @id
+
+  @@map("demo_seed")
+}
